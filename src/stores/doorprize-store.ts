@@ -26,7 +26,12 @@ export const useDoorprizeStore = create<DoorprizeState>()(
   persist(
     (set) => ({
       shuffleState: "idle",
-      config: { num_start: 0, num_end: 100, show_history: true },
+      config: {
+        num_start: 0,
+        num_end: 100,
+        current_prize: "doorprize",
+        show_history: true,
+      },
       winners: [],
 
       actions: {
@@ -50,7 +55,12 @@ export const useDoorprizeStore = create<DoorprizeState>()(
         },
         reset() {
           set({
-            config: { num_start: 0, num_end: 100, show_history: true },
+            config: {
+              num_start: 0,
+              num_end: 100,
+              current_prize: "doorprize",
+              show_history: true,
+            },
             winners: [],
           });
         },
@@ -67,6 +77,7 @@ export const useDoorprizeStore = create<DoorprizeState>()(
         return {
           ...currentState,
           ...persisted,
+          config: { ...currentState.config, ...persisted?.config },
           shuffleState: "idle",
         };
       },

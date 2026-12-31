@@ -3,8 +3,8 @@ export type ShuffleState = "idle" | "spinning" | "stopping" | "result";
 export interface DoorprizeConfig {
   num_start: number;
   num_end: number;
-  current_prize?: string
-  show_history: boolean
+  current_prize: string;
+  show_history: boolean;
 }
 
 export interface DoorprizeWinner {

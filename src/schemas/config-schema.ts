@@ -3,7 +3,7 @@ import { z } from "zod";
 export const ConfigSchema = z.object({
   start: z.number().int().min(0),
   end: z.number().int().min(0),
-  prize: z.string().optional(),
+  prize: z.string(),
   show_history: z.boolean(),
 }).refine(({ start, end }) => start <= end, {
   path: ["end"],

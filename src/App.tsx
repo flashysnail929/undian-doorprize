@@ -68,7 +68,7 @@ export default function App() {
             aria-label="Slot machine"
             className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[3vh] rounded-2xl border-4 border-border bg-card p-[2vw] text-center text-[clamp(2rem,min(5vw,9vh),6rem)] font-bold text-card-foreground shadow-xl"
           >
-            <SlotMachine prize={config.current_prize} />
+            <SlotMachine />
           </section>
         </div>
       </main>

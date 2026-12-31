@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Card } from "./ui/card";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
+import { Input } from "./ui/input";
 import {
   useActions,
   useConfig,
@@ -15,7 +16,6 @@ import Confetti from "react-confetti";
 import { createPortal } from "react-dom";
 
 type SlotMachineProps = {
-  prize?: string;
   digits?: number;
   /** Isi jika nomor pemenang berasal dari daftar peserta atau server */
   getWinningNumber?: () => string;
@@ -27,7 +27,6 @@ const IDLE_ICONS = [Apple, Banana, Gem, Grape, Cherry];
 const STOP_INTERVAL_MS = 700;
 
 export default function SlotMachine({
-  prize,
   digits = 5,
   getWinningNumber,
   onResult,
@@ -40,7 +39,11 @@ export default function SlotMachine({
   const [winner, setWinner] = useState("");
   const [stoppedCount, setStoppedCount] = useState(0);
   const [selectionError, setSelectionError] = useState("");
-  const { setWinner: saveWinner, setShuffleState: setStatus } = useActions();
+  const {
+    setConfig,
+    setWinner: saveWinner,
+    setShuffleState: setStatus,
+  } = useActions();
 
   useEffect(() => {
     if (status !== "stopping" || stoppedCount >= displayDigits) return;
@@ -107,11 +110,15 @@ export default function SlotMachine({
 
   return (
     <div className="flex w-full flex-col items-center gap-[3vh]">
-      {prize && (
-        <h1 className="text-[0.7em] leading-tight text-balance uppercase">
-          {prize}
-        </h1>
-      )}
+      <Input
+        aria-label="Prize"
+        value={config.current_prize}
+        onChange={(event) =>
+          setConfig({ ...config, current_prize: event.currentTarget.value })
+        }
+        disabled={status !== "idle"}
+        className="h-auto w-full cursor-text rounded-none border-0! bg-transparent px-0 py-0 text-[0.7em] leading-tight uppercase shadow-none! [text-align:inherit] focus-visible:outline-none! focus-visible:ring-0 md:text-[0.7em] dark:bg-transparent disabled:cursor-default disabled:bg-transparent disabled:opacity-100 disabled:[-webkit-text-fill-color:currentColor] dark:disabled:bg-transparent"
+      />
 
       {status === "result" && <ResultConfetti />}
 
@@ -170,7 +177,10 @@ export default function SlotMachine({
       ) : (
         <Button
           onClick={status === "spinning" ? stop : start}
-          disabled={status === "stopping"}
+          disabled={
+            status === "stopping" ||
+            (status === "idle" && !config.current_prize?.trim())
+          }
           className={cn(
             "h-auto min-w-[6.5em] px-[1em] py-[0.4em] text-[0.4em]",
             status === "spinning" &&
@@ -280,7 +290,7 @@ function ResultConfetti() {
       width={window.innerWidth}
       height={window.innerHeight}
       recycle={false}
-      numberOfPieces={500}
+      numberOfPieces={750}
       //   colors={CONFETTI_COLORS}
       style={{ position: "fixed", inset: 0, zIndex: 50, pointerEvents: "none" }}
     />,
